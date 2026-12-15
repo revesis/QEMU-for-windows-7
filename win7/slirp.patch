@@ -1,0 +1,12 @@
+diff --git a/src/misc.c b/src/misc.c
+index 3c258350..73e24c2c 100644
+--- a/src/misc.c
++++ b/src/misc.c
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include "slirp.h"
++#undef g_string_free /* Use GLib 2.66 function rather than 2.76+ macro. */
+ #ifdef G_OS_UNIX
+ #include <sys/un.h>
+ #endif

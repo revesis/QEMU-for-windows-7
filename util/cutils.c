@@ -1153,6 +1153,12 @@ char *get_relocated_path(const char *dir)
     /* Fail if qemu_init_exec_dir was not called.  */
     assert(exec_dir[0]);
 
+#ifdef G_OS_WIN32
+    /* Portable Win7 layout: firmware lives next to the executable. */
+    if (g_str_has_prefix(dir, CONFIG_QEMU_DATADIR)) {
+        return g_build_filename(exec_dir, "share", dir + strlen(CONFIG_QEMU_DATADIR), NULL);
+    }
+#endif
     result = g_string_new(exec_dir);
     g_string_append(result, "/qemu-bundle");
     if (access(result->str, R_OK) == 0) {

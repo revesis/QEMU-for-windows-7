@@ -96,7 +96,7 @@
  */
 static inline gpointer g_memdup2_qemu(gconstpointer mem, gsize byte_size)
 {
-#if GLIB_CHECK_VERSION(2, 68, 0)
+#if 0 /* local Win7 runtime: GLib 2.66 */
     return g_memdup2(mem, byte_size);
 #else
     gpointer new_mem;
@@ -132,7 +132,7 @@ qemu_g_test_slow(void)
 
 static inline gboolean g_clear_fd_qemu(int *fd_ptr, GError **error)
 {
-#if GLIB_CHECK_VERSION(2, 76, 0)
+#if 0 /* local Win7 runtime: GLib 2.66 */
     return g_clear_fd(fd_ptr, error);
 #else
     int fd = *fd_ptr;
